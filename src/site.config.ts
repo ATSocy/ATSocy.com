@@ -8,3 +8,9 @@ export const SITE = {
   author: 'ATSocy',
   language: 'en',
 } as const;
+
+export const SOCIAL_PROFILES = {
+  x: 'https://x.com/ATSocy',
+  github: 'https://github.com/ATSocy',
+  nostr: 'https://nostr.com/nprofile1qqstefhn3k2jdey9s3awpvuthd3vymu4660xvprzrs0s9rwsrcad79cn9kyvn',
+} as const;

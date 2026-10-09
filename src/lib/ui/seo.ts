@@ -40,3 +40,13 @@ export function toIsoDate(value: Date | string | undefined): string | undefined 
   const date = value instanceof Date ? value : new Date(value);
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
 }
+
+/**
+ * Canonical absolute URL for a built page. With `build.format: 'file'`,
+ * `Astro.url.pathname` ends in `.html` during the build, so strip it along with
+ * `index` and any trailing slash. The home page keeps its single `/`.
+ */
+export function canonicalFromPathname(pathname: string): string {
+  const path = pathname.replace(/\.html$/, '').replace(/\/?index$/, '').replace(/\/$/, '');
+  return absoluteUrl(path || '/');
+}

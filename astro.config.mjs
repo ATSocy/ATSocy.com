@@ -6,13 +6,18 @@ import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'node:url';
 import remarkAtsCommentary from './src/lib/articles/remark-ats-commentary';
 import { unified } from '@astrojs/markdown-remark';
+import { buildLastmodMap } from './src/lib/ui/sitemap-lastmod';
 
 const siteUrl = process.env.SITE_URL || 'https://atsocy.com';
+const lastmodByPath = buildLastmodMap();
 const nostrifyDist = fileURLToPath(new URL('./node_modules/@nostrify/react/dist/', import.meta.url));
 
 export default defineConfig({
   site: siteUrl,
   trailingSlash: 'never',
+  // Cloudflare Pages redirects `/about` to `/about/` when the build emits
+  // `about/index.html`. `file` emits `about.html`, which Pages serves at `/about`.
+  build: { format: 'file' },
   output: 'static',
   compressHTML: true,
   devToolbar: { enabled: false },
@@ -37,11 +42,17 @@ PUBLIC_BLOSSOM_SERVERS: envField.string({ context: 'client', access: 'public', o
     react(),
     sitemap({
       filter: (page) => {
-        const path = new URL(page).pathname;
-        if (path.startsWith('/p/')) return false;
+        const path = new URL(page).pathname.replace(/\/$/, '');
+        if (path === '/p' || path.startsWith('/p/')) return false;
+        if (path === '/xenon' || path.startsWith('/xenon/')) return false;
         if (path === '/create-post') return false;
         if (path === '/404' || path === '/404.html') return false;
         return true;
+      },
+      serialize: (item) => {
+        const lastmod = lastmodByPath.get(new URL(item.url).pathname.replace(/\/$/, ''));
+        if (lastmod) item.lastmod = lastmod;
+        return item;
       },
     }),
   ],

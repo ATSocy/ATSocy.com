@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '~/layouts/Layout.astro';
+import SiteJsonLd from '~/components/app/SiteJsonLd.astro';
 import EditorialHero from '~/components/editorial/EditorialHero.astro';
 import KnowYourAlienSection from '~/components/editorial/KnowYourAlienSection.astro';
 import { DevActivityRail } from '~/components/rails/DevActivityRail';
@@ -22,6 +23,10 @@ function formatPulseWindow(hours: number): string {
 
 const pulseWindowLabel = formatPulseWindow(HOT_PULSE_WINDOW_HOURS);
 
+const homeTitle = 'Zenon Network News, Interviews and Guides';
+const homeDescription =
+  'Alien Trap Society covers the Zenon Network ecosystem with news, Know Your Alien interviews, guides, a dev activity feed, and the Pulse community feed.';
+
 const newsPosts = (await getCollection('news', (post) => !post.data.draft)).sort(
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
 );
@@ -32,7 +37,9 @@ const knowYourAlienPosts = (await getCollection('kya', (post) => !post.data.draf
 );
 ---
 
-<Layout>
+<Layout title={homeTitle} description={homeDescription}>
+  <SiteJsonLd description={homeDescription} />
+  <h1 class="sr-only">ATSocy: Zenon Network news, interviews and guides</h1>
   <div class="xnn-container-page -mt-8">
     <section class="xnn-panel border-t-0">
       <div class="xnn-grid xnn-grid--flush border-b border-line/30">

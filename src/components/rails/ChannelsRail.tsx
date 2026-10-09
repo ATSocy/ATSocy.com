@@ -20,7 +20,6 @@ const SKELETON_LINE_SETS = [
   ['w-[91%]', 'w-[69%]'],
 ] as const;
 
-const CHANNELS_COMING_SOON_HREF = '/channels';
 const SKELETON_COUNT = 14;
 const MAX_VISIBLE_SOURCE_ICONS = 5;
 const MOBILE_LIMIT = 6;
@@ -130,14 +129,13 @@ export function ChannelsRail({ limit = SKELETON_COUNT }: ChannelsRailProps) {
               {index > 0 && <ChannelDivider index={index} />}
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 py-5">
                 <div className="min-w-0">
-                  <a href={CHANNELS_COMING_SOON_HREF} className="group block no-underline hover:text-fg">
+                  <div className="block">
                     <div className="xnn-copy">
                       <ChannelCopySkeleton index={index} />
                     </div>
-                  </a>
-                  <a
-                    href={CHANNELS_COMING_SOON_HREF}
-                    className="mt-2 inline-flex items-center gap-1 rounded-[16px] corner-squircle border border-transparent bg-transparent px-2 py-0.5 align-middle whitespace-nowrap no-underline transition-colors hover:border-line hover:bg-surface-2"
+                  </div>
+                  <span
+                    className="mt-2 inline-flex items-center gap-1 rounded-[16px] corner-squircle border border-transparent bg-transparent px-2 py-0.5 align-middle whitespace-nowrap"
                   >
                     {sources.slice(0, MAX_VISIBLE_SOURCE_ICONS).map((source, i) => (
                       <span key={`${index}-${source}-${i}`} className="inline-flex h-5 w-5 items-center justify-center align-middle">
@@ -150,21 +148,16 @@ export function ChannelsRail({ limit = SKELETON_COUNT }: ChannelsRailProps) {
                         <span>sources</span>
                       </span>
                     )}
-                  </a>
+                  </span>
                 </div>
-                <a href={CHANNELS_COMING_SOON_HREF} className="group mt-1 block no-underline">
+                <span className="mt-1 block">
                   <span className="xnn-skeleton-shimmer block h-3 w-8 rounded-full whitespace-nowrap" />
-                </a>
+                </span>
               </div>
             </li>
           );
         })}
       </ol>
-      <div className="pt-3 text-center lg:hidden">
-        <a href={CHANNELS_COMING_SOON_HREF} className="xnn-meta text-accent no-underline hover:underline">
-          View all
-        </a>
-      </div>
       <div className="mt-2 lg:hidden">
         <div className="xnn-divider xnn-divider--horizontal xnn-divider--shelf" role="separator" aria-orientation="horizontal">
           <svg className="xnn-divider__notch" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true">

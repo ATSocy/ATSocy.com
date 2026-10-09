@@ -9,7 +9,7 @@ interface Props {
 
 const { title, description, path } = Astro.props;
 const { prev, next } = xenonNeighbors(path);
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/xenon';
+const currentPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/xenon';
 const githubUrl = 'https://github.com/ATSocy/ATSocy.com';
 ---
 

@@ -1,1 +1,10 @@
-/p/*	/p/index.html	200
+# Pages evaluates top to bottom. Static rules go before rules with a splat.
+# Legacy URLs from the previous Next.js site, taken from the Wayback Machine index.
+/know-your-alien-stark-of-zenon /kya/stark-of-zenon 301
+/know-your-alien-sugoi /kya/sugoi 301
+/series/know-your-alien /kya 301
+/sitemap.xml /sitemap-index.xml 301
+/tag/* /news 301
+
+# Pulse post pages are client rendered by the single /p page.
+/p/* /p 200

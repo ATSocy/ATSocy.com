@@ -2,6 +2,7 @@
 import {
   TWITTER_SITE,
   absoluteUrl,
+  canonicalFromPathname,
   resolveOgImage,
   toIsoDate,
 } from '~/lib/ui/seo';
@@ -39,7 +40,7 @@ const {
 
 const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 const pageDescription = description || SITE.description;
-const pageCanonical = canonical || Astro.url.href;
+const pageCanonical = canonical || canonicalFromPathname(Astro.url.pathname);
 const og = resolveOgImage(ogImage, ogImageAlt);
 const ogImageResolved = {
   url: og.url,
@@ -58,7 +59,10 @@ const isArticle = ogType === 'article';
   <title>{pageTitle}</title>
   <meta name="description" content={pageDescription} />
   <link rel="canonical" href={pageCanonical} />
-  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <meta
+    name="robots"
+    content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+  />
 
   <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
